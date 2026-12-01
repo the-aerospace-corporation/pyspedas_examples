@@ -15,6 +15,15 @@ mth5 tools allow user to load ground-based magnetic field measurements from Inte
 |mth5_observations_May2024_storm.ipynb                | Exmaple of mth5 data during May 10-13 2024 storms                         |
 
 
+# Changes for PySPEDAS 2.0 and the updated mth5 tools
+* `load_fdsn` is called with `datatype='mag'`. The magnetic field is stored in the tplot variable `fdsn_mag_<network>_<station>`, and `load_fdsn` returns a list of variable names, or `None` if no variable was created. The former default, `datatype='legacy'` (variable `fdsn_<network>_<station>`), is deprecated.
+* The IRIS availability web service has been retired. `explore_station_availability.ipynb` uses the EarthScope station service instead.
+
+# Known issues
+* With `mth5` 0.6.9 and `mt_metadata` 1.0.10 some stations fail to load with `1 validation error for Station` (for example 4P TNU48 and ZU LAE43). `load_fdsn(..., noexception=True)` returns `None` for them. They have been removed from the station lists in `THEMIS-ARTEMIS-Post-AGU2023_load_fdsn_example.ipynb` and `mth5_observations_May2024_storm.ipynb`.
+* In PyCharm, figures can be displayed above the text of a cell when the cell writes to stderr, which includes the PySPEDAS log messages. `mth5_observations_during_storm2015.ipynb` sends these messages to stdout to avoid this.
+
+
 # Installation note
 If you would like to execute the examples you need to install `pyspedas` and `mth5` packages. In addition, you need to have `jupyter` packed installed:
 ```
@@ -23,13 +32,15 @@ pip install mth5
 pip install jupyter
 ```
 
+With PySPEDAS 2.0 and later, `mth5` is an optional extra, so `pip install 'pyspedas[mth5]'` installs both packages.
+
 
 # Installation from git repositories
 If you encounter an installation problem, you can try to install packages from git repositories, including `mt_metadata`.   
 
 ```
 pip install git+https://github.com/spedas/pyspedas.git
-pip install git+https://github.com/kujaku11/mt_metadata.git
-pip install git+https://github.com/kujaku11/mth5.git
+pip install git+https://github.com/IAGA-DVI-DataStandards/mt-metadata.git
+pip install git+https://github.com/IAGA-DVI-DataStandards/mth5.git
 ```
 
